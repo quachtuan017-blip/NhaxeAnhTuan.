@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhà Xe Anh Tuấn - Hệ Thống Quản Lý &amp; Đặt Vé Xe Khách Hà Nội - Hải Phòng</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --mbbank-red: #c8102e;
+      --vip-gold: #b45309;
+      --vip-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.32rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand p { font-size: 0.85rem; color: #dbeafe; margin-top: 2px; }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .contact-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .promo-ticker {
+      background: #fef3c7;
+      border-bottom: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .owner-bar {
+      background: var(--card);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .owner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #93c5fd;
+    }
+    .vip-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      background: var(--vip-bg);
+      color: var(--vip-gold);
+      border: 1px solid #fde68a;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--primary-light); border-color: #93c5fd; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.06rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    input, select {
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline-danger { background: #fff; color: var(--danger); border: 1px solid var(--danger); }
+    .trip-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .trip-item:hover { border-color: #60a5fa; background: #f8fafc; }
+    .trip-item.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+    }
+    .customer-select-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .seat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+    .legend-box {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .seat-btn {
+      padding: 10px 6px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #fff;
+      min-height: 54px;
+    }
+    .seat-btn.vip {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .seat-btn.booked {
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .seat-btn.chosen {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+    .price-box {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .price-total {
+      border-top: 1px dashed #94a3b8;
+      padding-top: 6px;
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; color: #1e293b; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-paid { background: var(--success-bg); color: var(--success); }
+    .badge-unpaid { background: #fef3c7; color: #b45309; }
+    .badge-cancelled { background: var(--danger-bg); color: var(--danger); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .qr-card {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .qr-card img {
+      width: 225px;
+      height: 225px;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+      margin: 8px auto;
+      display: block;
+    }
+    .receipt-paper {
+      border: 2px dashed #1d4ed8;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 10px 0;
+    }
+    .receipt-header {
+      text-align: center;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .ticket-no-tag {
+      display: inline-block;
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 4px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.8px;
+      margin-top: 6px;
+    }
+    .alert-banner {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>NHÀ XE ANH TUẤN – HỆ THỐNG QUẢN LÝ &amp; ĐẶT VÉ XE KHÁCH</h1>
+      <p>Tuyến cố định Hà Nội ⇄ Hải Phòng • Đề tài Nhóm 03 – Lập trình hướng đối tượng (OOP)</p>
+    </div>
+    <div class="header-right">
+      <a class="contact-pill" href="mailto:nhaxeanhtuan99@gmail.com">✉ Liên hệ: nhaxeanhtuan99@gmail.com</a>
+      <span class="contact-pill">🏦 MB Bank: 3841888888 (QUACH ANH TUAN)</span>
+    </div>
+  </div>
+</header>
+
+<div class="promo-ticker">
+  🎁 ƯU ĐÃI TÍCH LŨY HỘI VIÊN NHÀ XE ANH TUẤN: Chi tiêu &gt; 1tr: VIP 1 (-5%) | &gt; 2tr: VIP 2 (-10%) | &gt; 5tr: VIP 3 (-15%) | &gt; 7tr: VIP 4 (-20%) | &gt; 10tr: VIP 5 (-25% cao nhất)
+</div>
+
+<div class="container">
+  <!-- Thanh định danh Chủ nhà xe / Quản trị viên -->
+  <div class="owner-bar">
+    <div>
+      <span class="owner-badge">👑 CHỦ NHÀ XE / QUẢN TRỊ VIÊN: QUÁCH ANH TUẤN</span>
+      <span style="font-size:0.86rem;color:var(--muted);margin-left:10px;">
+        Tài khoản nhận thanh toán: <strong>MB Bank – 3841888888</strong>
+      </span>
+    </div>
+    <div id="ownerQuickStats" style="font-size:0.86rem;color:var(--text);"></div>
+  </div>
+
+  <!-- Banner thông báo quảng cáo VIP mỗi khi có khách đặt vé -->
+  <div id="bookingPromoBanner" class="alert-banner" style="display:none;"></div>
+
+  <!-- Điều hướng chức năng -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tabBooking', this)">1. Đặt Vé &amp; Chọn Ghế Cho Khách</button>
+    <button class="tab-btn" onclick="switchTab('tabTickets', this)">2. Quản Lý Vé, Biên Lai &amp; Hủy Chuyến</button>
+    <button class="tab-btn" onclick="switchTab('tabOwner', this)">3. Quản Lý Chuyến Xe, Khách Hàng &amp; Doanh Thu</button>
+  </div>
+
+  <!-- TAB 1: ĐẶT VÉ & CHỌN GHẾ -->
+  <div id="tabBooking" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Danh Sách Chuyến Xe (Hà Nội ⇄ Hải Phòng)</h2>
+        <div class="filters">
+          <select id="filterDep" onchange="renderTrips()">
+            <option value="">-- Tất cả điểm đi --</option>
+            <option value="Hà Nội">Hà Nội</option>
+            <option value="Hải Phòng">Hải Phòng</option>
+          </select>
+          <select id="filterDest" onchange="renderTrips()">
+            <option value="">-- Tất cả điểm đến --</option>
+            <option value="Hải Phòng">Hải Phòng</option>
+            <option value="Hà Nội">Hà Nội</option>
+          </select>
+          <button class="btn btn-outline" onclick="sortTripsByPrice()">Sắp xếp giá tăng dần</button>
+        </div>
+        <div id="tripListContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2>Chọn Khách Hàng, Sơ Đồ Ghế &amp; Tính Giá Vé</h2>
+
+        <div class="customer-select-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <label for="bookingCustomerSelect"><strong>Khách hàng đặt vé:</strong></label>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:0.8rem;" onclick="openRegisterModal()">+ Thêm khách mới</button>
+          </div>
+          <select id="bookingCustomerSelect" style="width:100%;" onchange="onBookingCustomerChange()"></select>
+          <div id="selectedCustomerVipInfo" style="margin-top:6px;font-size:0.83rem;"></div>
+        </div>
+
+        <p id="selectedTripTitle" style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">
+          Vui lòng chọn một chuyến xe bên trái để xem ghế trống.
+        </p>
+        <div class="seat-legend">
+          <span><i class="legend-box" style="background:#fff;border:1px solid #cbd5e1;"></i>Ghế thường (Trống)</span>
+          <span><i class="legend-box" style="background:#fffbeb;border:1px solid #f59e0b;"></i>Ghế VIP (+50.000đ)</span>
+          <span><i class="legend-box" style="background:#f1f5f9;border:1px dashed #cbd5e1;"></i>Đã thanh toán (Hết ghế)</span>
+          <span><i class="legend-box" style="background:var(--primary);"></i>Đang chọn</span>
+        </div>
+        <div id="seatGridContainer" class="seat-grid"></div>
+        <div id="priceSummaryBox" class="price-box" style="display:none;"></div>
+        <button id="btnConfirmBook" class="btn btn-primary" style="width:100%;padding:11px;" onclick="bookSelectedSeat()" disabled>
+          Xác Nhận Đặt Vé &amp; Mở Mã QR Thanh Toán
+        </button>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:8px;">
+          * Lưu ý: Số ghế chỉ chính thức khóa/biến mất khỏi sơ đồ trống sau khi bấm <strong>Xác nhận thanh toán thành công</strong>. Hủy vé sau 2 giờ kể từ lúc đặt chỉ hoàn <strong>50%</strong> tiền vé.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: QUẢN LÝ VÉ, BIÊN LAI & HỦY CHUYẾN -->
+  <div id="tabTickets" class="tab-panel">
+    <div class="card">
+      <h2>Danh Sách Vé Đã Đặt, Biên Lai Thanh Toán &amp; Hủy Chuyến</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+        • Ghế chỉ bị khóa khỏi sơ đồ sau khi giao dịch <strong>Thanh toán thành công</strong>.<br/>
+        • Chính sách hủy chuyến: Hủy <strong>trong vòng 2 giờ</strong> kể từ lúc đặt hoàn <strong>100%</strong> tiền vé; hủy <strong>sau 2 giờ</strong> chỉ hoàn <strong>50%</strong> tiền vé.
+      </p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Số Vé</th>
+              <th>Khách Hàng &amp; Hạng</th>
+              <th>Chuyến Xe</th>
+              <th>Ghế</th>
+              <th>Giá Vé</th>
+              <th>Thời Gian Đặt</th>
+              <th>Trạng Thái</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="ticketTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Hộp Thư Thông Báo Nhận Tiền &amp; Hoàn Tiền Của Chủ Nhà Xe (nhaxeanhtuan99@gmail.com)</h2>
+      <div id="emailLogContainer" style="font-size:0.88rem;color:var(--muted);">
+        Chưa có giao dịch thanh toán mới nào.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: QUẢN LÝ CHUYẾN XE, KHÁCH HÀNG & DOANH THU (CHỦ NHÀ XE) -->
+  <div id="tabOwner" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Thêm Chuyến Xe Mới</h2>
+        <div style="display:grid;gap:10px;">
+          <input id="newTripId" placeholder="Mã chuyến (VD: CX04)" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="newDep" value="Hà Nội" placeholder="Điểm đi" />
+            <input id="newDest" value="Hải Phòng" placeholder="Điểm đến" />
+          </div>
+          <input id="newTime" placeholder="Thời gian khởi hành (VD: 18:00 26/11/2026)" />
+          <input id="newPlate" placeholder="Biển số xe (VD: 29B-888.99)" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="newSeats" type="number" value="12" min="4" max="45" placeholder="Tổng số ghế" />
+            <input id="newPrice" type="number" value="150000" min="10000" step="10000" placeholder="Giá gốc (VNĐ)" />
+          </div>
+          <button class="btn btn-primary" onclick="addNewTrip()">+ Thêm Chuyến Xe</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Báo Cáo Doanh Thu &amp; Chính Sách Hạng VIP 1 – VIP 5</h2>
+        <div id="dailySummaryBox" class="price-box"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng Hội Viên</th>
+              <th>Điều Kiện Chi Tiêu Tích Lũy</th>
+              <th>Ưu Đãi Giảm Giá</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Khách thường</td><td>Dưới 1.000.000 VNĐ</td><td>0%</td></tr>
+            <tr><td><strong>VIP 1</strong></td><td>Từ 1.000.000 VNĐ trở lên</td><td><strong>Giảm 5%</strong></td></tr>
+            <tr><td><strong>VIP 2</strong></td><td>Từ 2.000.000 VNĐ trở lên</td><td><strong>Giảm 10%</strong></td></tr>
+            <tr><td><strong>VIP 3</strong></td><td>Từ 5.000.000 VNĐ trở lên</td><td><strong>Giảm 15%</strong></td></tr>
+            <tr><td><strong>VIP 4</strong></td><td>Từ 7.000.000 VNĐ trở lên</td><td><strong>Giảm 20%</strong></td></tr>
+            <tr><td><strong>VIP 5 (Cao nhất)</strong></td><td>Từ 10.000.000 VNĐ trở lên</td><td><strong>Giảm 25%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;border:none;padding:0;">Danh Sách Khách Hàng &amp; Chi Tiêu Tích Lũy</h2>
+        <button class="btn btn-primary" onclick="openRegisterModal()">+ Thêm Khách Hàng</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã KH</th>
+              <th>Họ và Tên</th>
+              <th>Số Điện Thoại</th>
+              <th>Email</th>
+              <th>Tổng Chi Tiêu</th>
+              <th>Hạng VIP Hiện Tại</th>
+            </tr>
+          </thead>
+          <tbody id="customerManageTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL THANH TOÁN QR MB BANK (HIỆN SỐ VÉ & THÔNG TIN ĐẶT VÉ) -->
+<div id="paymentModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="color:var(--primary-dark);margin-bottom:8px;">Phiếu Đặt Vé &amp; Thanh Toán QR MB Bank</h2>
+    <div id="paymentTicketDetail" class="price-box" style="margin-bottom:10px;"></div>
+
+    <label for="payMethodSelect"><strong>Hình thức thanh toán:</strong></label>
+    <select id="payMethodSelect" style="width:100%;margin-top:6px;" onchange="toggleQrPreview()">
+      <option value="Chuyển khoản QR MB Bank">Chuyển khoản Mã QR (MB Bank - QUACH ANH TUAN)</option>
+      <option value="Tiền mặt">Tiền mặt tại quầy / khi lên xe</option>
+      <option value="Ví điện tử">Ví điện tử</option>
+    </select>
+
+    <div id="qrBoxContainer" class="qr-card">
+      <div style="font-weight:700;color:var(--mbbank-red);font-size:0.98rem;">MB Bank – QUACH ANH TUAN</div>
+      <div style="font-size:0.9rem;margin-top:2px;">
+        STK: <strong id="stkText">3841888888</strong>
+        <button class="btn btn-outline" style="padding:2px 8px;font-size:0.78rem;margin-left:6px;" onclick="copyStk()">Copy STK</button>
+      </div>
+      <img id="vietQrImg" alt="Mã QR MB Bank QUACH ANH TUAN 3841888888" />
+      <div id="qrTransferNote" style="font-size:0.82rem;color:#334155;"></div>
+      <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">
+        Biên lai xác nhận sẽ được thông báo về: <strong>nhaxeanhtuan99@gmail.com</strong>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+      <button class="btn btn-success" style="flex:1;" onclick="completePayment(true)">✓ Xác Nhận Thanh Toán Thành Công</button>
+      <button class="btn btn-danger" onclick="completePayment(false)">Mô phỏng Thất bại</button>
+      <button class="btn btn-outline" onclick="closePaymentModal()">Đóng (Chưa thanh toán)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BIÊN LAI THANH TOÁN & SỐ VÉ -->
+<div id="receiptModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="color:var(--success);margin-bottom:6px;">✓ Thanh Toán Thành Công – Biên Lai Điện Tử</h2>
+    <div id="receiptContentBox" class="receipt-paper"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="window.print()">🖨 In Biên Lai</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="closeReceiptModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HỦY CHUYẾN & HOÀN TIỀN -->
+<div id="cancelModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="color:var(--danger);margin-bottom:8px;">Xác Nhận Hủy Chuyến / Hủy Vé</h2>
+    <div id="cancelTicketInfo" style="font-size:0.9rem;margin-bottom:10px;"></div>
+
+    <label for="cancelTimeMode"><strong>Thời điểm yêu cầu hủy chuyến (kiểm tra quy tắc 2 giờ):</strong></label>
+    <select id="cancelTimeMode" style="width:100%;margin-top:6px;margin-bottom:10px;" onchange="updateCancelRefundPreview()">
+      <option value="ACTUAL">Theo thời gian thực tế hệ thống (Tự động kiểm tra mốc 2 giờ)</option>
+      <option value="UNDER_2H">Mô phỏng hủy TRONG vòng 2 giờ sau khi đặt (Hoàn 100%)</option>
+      <option value="OVER_2H">Mô phỏng hủy SAU 2 giờ kể từ khi đặt (Chỉ hoàn 50%)</option>
+    </select>
+
+    <div id="cancelRefundPreview" class="price-box"></div>
+
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn btn-danger" style="flex:1;" onclick="confirmCancelTicket()">Xác Nhận Hủy Vé</button>
+      <button class="btn btn-outline" onclick="closeCancelModal()">Quay lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL THÊM KHÁCH HÀNG MỚI -->
+<div id="registerModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="color:var(--primary-dark);margin-bottom:10px;">Thêm Khách Hàng Mới</h2>
+    <div style="display:grid;gap:10px;">
+      <input id="regName" placeholder="Họ và tên khách hàng" />
+      <input id="regPhone" placeholder="Số điện thoại (9-11 số)" />
+      <input id="regEmail" placeholder="Email khách hàng" />
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="registerNewCustomer()">Lưu Khách Hàng</button>
+        <button class="btn btn-outline" onclick="closeRegisterModal()">Hủy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Nhà Xe Anh Tuấn</strong> – Quản lý bởi <strong>Quách Anh Tuấn</strong> • Email liên hệ &amp; nhận thông báo thanh toán:
+  <a href="mailto:nhaxeanhtuan99@gmail.com">nhaxeanhtuan99@gmail.com</a> • MB Bank: 3841888888 (QUACH ANH TUAN)
+</footer>
+
+<script>
+  const OWNER_INFO = {
+    id: "OWNER01",
+    name: "Quách Anh Tuấn",
+    roleTitle: "Chủ nhà xe / Quản trị viên",
+    email: "nhaxeanhtuan99@gmail.com"
+  };
+
+  const RECEIVER_EMAIL = "nhaxeanhtuan99@gmail.com";
+  const BANK_BIN = "970422"; // MB Bank
+  const ACCOUNT_NO = "3841888888";
+  const ACCOUNT_NAME = "QUACH ANH TUAN";
+  const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+
+  let customers = [
+    { id: "KH01", name: "Trần Minh Quân", phone: "0987654321", email: "quan@gmail.com", totalSpent: 0 },
+    { id: "KH02", name: "Lê Thu Hà", phone: "0905112233", email: "ha.le@gmail.com", totalSpent: 1200000 },
+    { id: "KH03", name: "Phạm Hoàng Nam", phone: "0977889900", email: "nam.pham@gmail.com", totalSpent: 5500000 }
+  ];
+
+  function createSeats(total) {
+    const vipCount = Math.floor(total / 3);
+    const arr = [];
+    for (let i = 1; i <= total; i++) {
+      arr.push({
+        seatId: "G" + String(i).padStart(2, "0"),
+        seatNumber: i,
+        seatType: i <= vipCount ? "VIP" : "THUONG",
+        booked: false // Chỉ chuyển sang true sau khi thanh toán thành công
+      });
+    }
+    return arr;
+  }
+
+  let trips = [
+    { tripId: "CX01", departure: "Hà Nội", destination: "Hải Phòng", departureTime: "07:30 26/11/2026", licensePlate: "29B-111.22", totalSeats: 12, basePrice: 150000, seats: createSeats(12) },
+    { tripId: "CX02", departure: "Hà Nội", destination: "Hải Phòng", departureTime: "10:00 26/11/2026", licensePlate: "15B-333.44", totalSeats: 12, basePrice: 160000, seats: createSeats(12) },
+    { tripId: "CX03", departure: "Hải Phòng", destination: "Hà Nội", departureTime: "15:30 26/11/2026", licensePlate: "29B-555.66", totalSeats: 12, basePrice: 150000, seats: createSeats(12) }
+  ];
+
+  let tickets = [];
+  let emailLogs = [];
+  let selectedCustomerId = "KH01";
+  let selectedTripId = "CX01";
+  let selectedSeatId = null;
+  let payingTicketId = null;
+  let cancellingTicketId = null;
+  let ticketSeq = 100;
+  let receiptSeq = 100;
+
+  function getVipTier(totalSpent) {
+    if (totalSpent >= 10000000) return { level: "VIP 5", rate: 0.25, label: "VIP 5 (Giảm 25%)" };
+    if (totalSpent >= 7000000)  return { level: "VIP 4", rate: 0.20, label: "VIP 4 (Giảm 20%)" };
+    if (totalSpent >= 5000000)  return { level: "VIP 3", rate: 0.15, label: "VIP 3 (Giảm 15%)" };
+    if (totalSpent >= 2000000)  return { level: "VIP 2", rate: 0.10, label: "VIP 2 (Giảm 10%)" };
+    if (totalSpent >= 1000000)  return { level: "VIP 1", rate: 0.05, label: "VIP 1 (Giảm 5%)" };
+    return { level: "THUONG", rate: 0, label: "Khách thường (0%)" };
+  }
+
+  function formatVND(num) {
+    return Math.round(num).toLocaleString("vi-VN") + " VNĐ";
+  }
+
+  function formatDateTime(ts) {
+    const d = new Date(ts);
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(d.getHours())}:${pad(d.getMinutes())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  }
+
+  function getSelectedCustomer() {
+    return customers.find(c => c.id === selectedCustomerId) || customers[0];
+  }
+
+  function updateOwnerQuickStats() {
+    const paidTickets = tickets.filter(t => t.status === "DA_THANH_TOAN");
+    const cancelledPaidTickets = tickets.filter(t => t.status === "DA_HUY" && t.paidAmount > 0);
+    const netRevenue = paidTickets.reduce((sum, t) => sum + t.finalPrice, 0)
+      + cancelledPaidTickets.reduce((sum, t) => sum + (t.paidAmount - t.refundAmount), 0);
+
+    document.getElementById("ownerQuickStats").innerHTML = `
+      Chuyến xe: <strong>${trips.length}</strong> • Vé hiệu lực: <strong>${tickets.filter(t => t.status !== "DA_HUY").length}</strong> •
+      Doanh thu thực nhận: <strong style="color:var(--success);">${formatVND(netRevenue)}</strong>
+    `;
+  }
+
+  function renderCustomerDropdown() {
+    const sel = document.getElementById("bookingCustomerSelect");
+    sel.innerHTML = customers.map(c => {
+      const tier = getVipTier(c.totalSpent).label;
+      return `<option value="${c.id}" ${c.id === selectedCustomerId ? "selected" : ""}>${c.id} - ${c.name} (${c.phone}) [${tier}]</option>`;
+    }).join("");
+    updateSelectedCustomerInfo();
+  }
+
+  function updateSelectedCustomerInfo() {
+    const c = getSelectedCustomer();
+    const box = document.getElementById("selectedCustomerVipInfo");
+    if (!c) return;
+    const tier = getVipTier(c.totalSpent);
+    box.innerHTML = `
+      <span class="vip-pill">Hạng: ${tier.label}</span>
+      <span style="margin-left:8px;color:var(--muted);">Chi tiêu tích lũy: <strong>${formatVND(c.totalSpent)}</strong></span>
+    `;
+  }
+
+  function onBookingCustomerChange() {
+    selectedCustomerId = document.getElementById("bookingCustomerSelect").value;
+    updateSelectedCustomerInfo();
+    updatePricePreview();
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+    if (tabId === "tabTickets") renderTickets();
+    if (tabId === "tabOwner") {
+      renderDailyReport();
+      renderCustomerManageTable();
+    }
+  }
+
+  function renderTrips() {
+    const dep = document.getElementById("filterDep").value;
+    const dest = document.getElementById("filterDest").value;
+    const filtered = trips.filter(t => (!dep || t.departure === dep) && (!dest || t.destination === dest));
+    const container = document.getElementById("tripListContainer");
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<p style="color:var(--muted);">Không tìm thấy chuyến xe phù hợp.</p>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(t => {
+      const avail = t.seats.filter(s => !s.booked).length;
+      const isSel = t.tripId === selectedTripId;
+      return `
+        <div class="trip-item ${isSel ? "selected" : ""}" onclick="selectTrip('${t.tripId}')">
+          <div>
+            <strong>[${t.tripId}] ${t.departure} → ${t.destination}</strong>
+            <div style="font-size:0.84rem;color:var(--muted);">
+              Khởi hành: ${t.departureTime} • Biển số: ${t.licensePlate}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;color:var(--primary-dark);">${formatVND(t.basePrice)}</div>
+            <div style="font-size:0.82rem;color:${avail > 0 ? "var(--success)" : "var(--danger)"};">
+              Trống: ${avail}/${t.totalSeats} ghế
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    renderSeats();
+  }
+
+  function sortTripsByPrice() {
+    trips.sort((a, b) => a.basePrice - b.basePrice);
+    renderTrips();
+  }
+
+  function selectTrip(tripId) {
+    selectedTripId = tripId;
+    selectedSeatId = null;
+    renderTrips();
+  }
+
+  function renderSeats() {
+    const trip = trips.find(t => t.tripId === selectedTripId);
+    const title = document.getElementById("selectedTripTitle");
+    const grid = document.getElementById("seatGridContainer");
+    if (!trip) {
+      title.textContent = "Vui lòng chọn một chuyến xe bên trái.";
+      grid.innerHTML = "";
+      return;
+    }
+    title.innerHTML = `Chuyến <strong>${trip.tripId}</strong> (${trip.departure} → ${trip.destination} lúc ${trip.departureTime})`;
+    grid.innerHTML = trip.seats.map(s => {
+      if (s.booked) {
+        return `
+          <button class="seat-btn booked" disabled title="Ghế này đã thanh toán và hết chỗ">
+            Đã đặt<br/>
+            <span style="font-size:0.74rem;font-weight:400;">Hết ghế</span>
+          </button>
+        `;
+      }
+      let cls = "seat-btn";
+      if (s.seatId === selectedSeatId) cls += " chosen";
+      else if (s.seatType === "VIP") cls += " vip";
+      return `
+        <button class="${cls}" onclick="selectSeat('${s.seatId}')">
+          ${s.seatId}<br/>
+          <span style="font-size:0.75rem;font-weight:500;">${s.seatType === "VIP" ? "VIP" : "Thường"}</span>
+        </button>
+      `;
+    }).join("");
+    updatePricePreview();
+  }
+
+  function selectSeat(seatId) {
+    selectedSeatId = seatId;
+    renderSeats();
+  }
+
+  function updatePricePreview() {
+    const box = document.getElementById("priceSummaryBox");
+    const btn = document.getElementById("btnConfirmBook");
+    const trip = trips.find(t => t.tripId === selectedTripId);
+    const seat = trip ? trip.seats.find(s => s.seatId === selectedSeatId && !s.booked) : null;
+
+    if (!trip || !seat) {
+      box.style.display = "none";
+      btn.disabled = true;
+      return;
+    }
+
+    const customer = getSelectedCustomer();
+    const surcharge = seat.seatType === "VIP" ? 50000 : 0;
+    const raw = trip.basePrice + surcharge;
+    const tier = getVipTier(customer.totalSpent);
+    const discountAmount = raw * tier.rate;
+    const finalPrice = raw - discountAmount;
+
+    box.style.display = "block";
+    box.innerHTML = `
+      <div class="price-row"><span>Giá vé cơ bản (${trip.tripId}):</span><span>${formatVND(trip.basePrice)}</span></div>
+      <div class="price-row"><span>Phụ phí ghế (${seat.seatId} - ${seat.seatType}):</span><span>+${formatVND(surcharge)}</span></div>
+      <div class="price-row"><span>Ưu đãi (${tier.label}):</span><span>-${formatVND(discountAmount)}</span></div>
+      <div class="price-row price-total"><span>Thành tiền thanh toán:</span><span>${formatVND(finalPrice)}</span></div>
+    `;
+    btn.disabled = false;
+  }
+
+  function bookSelectedSeat() {
+    const customer = getSelectedCustomer();
+    if (!customer) return alert("Vui lòng chọn khách hàng đặt vé!");
+    const trip = trips.find(t => t.tripId === selectedTripId);
+    if (!trip) return alert("Chuyến xe không tồn tại!");
+    const seat = trip.seats.find(s => s.seatId === selectedSeatId);
+    if (!seat) return alert("Vui lòng chọn ghế!");
+    if (seat.booked) return alert("Ghế này đã có người thanh toán trước!");
+
+    const surcharge = seat.seatType === "VIP" ? 50000 : 0;
+    const raw = trip.basePrice + surcharge;
+    const tier = getVipTier(customer.totalSpent);
+    const finalPrice = raw * (1 - tier.rate);
+
+    ticketSeq++;
+    const ticketId = "VE" + ticketSeq;
+    const nowTs = Date.now();
+    const nowFormatted = formatDateTime(nowTs);
+
+    tickets.unshift({
+      ticketId,
+      receiptId: null,
+      customerId: customer.id,
+      customerName: customer.name,
+      customerPhone: customer.phone,
+      vipLabel: tier.label,
+      tripId: trip.tripId,
+      route: `${trip.departure} → ${trip.destination}`,
+      departureTime: trip.departureTime,
+      licensePlate: trip.licensePlate,
+      seatId: seat.seatId,
+      seatType: seat.seatType,
+      finalPrice,
+      paidAmount: 0,
+      refundAmount: 0,
+      paymentMethod: null,
+      bookedAtTimestamp: nowTs,
+      bookingDate: nowFormatted,
+      paidAt: null,
+      status: "CHUA_THANH_TOAN"
+    });
+
+    const banner = document.getElementById("bookingPromoBanner");
+    banner.style.display = "block";
+    banner.innerHTML = `
+      🎫 <strong>Đã tạo đơn vé số ${ticketId}</strong> cho khách <strong>${customer.name}</strong> (Ghế ${seat.seatId} – Chuyến ${trip.tripId})! Vui lòng hoàn tất thanh toán để giữ số ghế này.
+      <br/>📢 <em>Chương trình Hội viên Nhà Xe Anh Tuấn:</em> Tích lũy chi tiêu đạt <strong>&gt; 1 triệu</strong> lên <strong>VIP 1 (-5%)</strong> •
+      <strong>&gt; 2 triệu</strong> lên <strong>VIP 2 (-10%)</strong> • <strong>&gt; 5 triệu</strong> lên <strong>VIP 3 (-15%)</strong> •
+      <strong>&gt; 7 triệu</strong> lên <strong>VIP 4 (-20%)</strong> • <strong>&gt; 10 triệu</strong> đạt <strong>VIP 5 (-25% cao nhất)</strong>!
+    `;
+
+    selectedSeatId = null;
+    updateOwnerQuickStats();
+    renderTrips();
+    renderTickets();
+    openPaymentModal(ticketId);
+  }
+
+  function renderTickets() {
+    const tbody = document.getElementById("ticketTableBody");
+    if (tickets.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">Chưa có vé nào được đặt.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = tickets.map(t => {
+      let statusBadge = "";
+      let actionHtml = "";
+
+      if (t.status === "DA_THANH_TOAN") {
+        statusBadge = `<span class="badge badge-paid">Đã thanh toán</span>`;
+        actionHtml = `
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button class="btn btn-outline" style="padding:4px 9px;font-size:0.78rem;" onclick="openReceiptModal('${t.ticketId}')">Biên lai</button>
+            <button class="btn btn-outline-danger" style="padding:4px 9px;font-size:0.78rem;" onclick="openCancelModal('${t.ticketId}')">Hủy chuyến</button>
+          </div>
+        `;
+      } else if (t.status === "CHUA_THANH_TOAN") {
+        statusBadge = `<span class="badge badge-unpaid">Chưa thanh toán</span>`;
+        actionHtml = `
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button class="btn btn-primary" style="padding:4px 9px;font-size:0.78rem;" onclick="openPaymentModal('${t.ticketId}')">Thanh toán QR</button>
+            <button class="btn btn-outline-danger" style="padding:4px 9px;font-size:0.78rem;" onclick="openCancelModal('${t.ticketId}')">Hủy vé</button>
+          </div>
+        `;
+      } else {
+        const refundNote = t.paidAmount > 0 ? `Hoàn ${formatVND(t.refundAmount)}` : "Chưa thanh toán";
+        statusBadge = `<span class="badge badge-cancelled">Đã hủy (${refundNote})</span>`;
+        actionHtml = `<span style="color:var(--muted);font-size:0.8rem;">Đã đóng vé</span>`;
+      }
+
+      return `
+        <tr>
+          <td><strong>${t.ticketId}</strong>${t.receiptId ? `<br/><span style="font-size:0.75rem;color:var(--muted);">BL: ${t.receiptId}</span>` : ""}</td>
+          <td>${t.customerName}<br/><span style="font-size:0.78rem;color:var(--vip-gold);">${t.vipLabel}</span></td>
+          <td>${t.tripId} (${t.route})<br/><span style="font-size:0.78rem;color:var(--muted);">${t.departureTime}</span></td>
+          <td>${t.seatId} (${t.seatType})</td>
+          <td><strong>${formatVND(t.finalPrice)}</strong></td>
+          <td>${t.bookingDate}</td>
+          <td>${statusBadge}</td>
+          <td>${actionHtml}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function openPaymentModal(ticketId) {
+    const t = tickets.find(item => item.ticketId === ticketId);
+    if (!t) return;
+    payingTicketId = ticketId;
+
+    document.getElementById("paymentTicketDetail").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span>Số vé đã cấp:</span>
+        <span style="background:#1e3a8a;color:#fff;padding:2px 10px;border-radius:5px;font-weight:700;">${t.ticketId}</span>
+      </div>
+      <div class="price-row"><span>Khách hàng:</span><strong>${t.customerName}</strong></div>
+      <div class="price-row"><span>Chuyến xe &amp; Ghế:</span><strong>${t.tripId} (${t.route}) • Ghế ${t.seatId}</strong></div>
+      <div class="price-row"><span>Thời gian đặt vé:</span><span>${t.bookingDate}</span></div>
+      <div class="price-row price-total"><span>Số tiền thanh toán:</span><span style="color:var(--danger);">${formatVND(t.finalPrice)}</span></div>
+    `;
+
+    const amountInt = Math.round(t.finalPrice);
+    const addInfo = encodeURIComponent(`Thanh toan ve ${t.ticketId} Nha xe Anh Tuan`);
+    const accName = encodeURIComponent(ACCOUNT_NAME);
+    const qrUrl = `https://img.vietqr.io/image/${BANK_BIN}-${ACCOUNT_NO}-compact2.png?amount=${amountInt}&addInfo=${addInfo}&accountName=${accName}`;
+
+    const imgEl = document.getElementById("vietQrImg");
+    imgEl.src = qrUrl;
+    imgEl.onerror = function() {
+      this.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='225' height='225'>
+          <rect width='225' height='225' fill='#ffffff' stroke='#fecdd3'/>
+          <text x='112' y='85' font-size='13' text-anchor='middle' fill='#c8102e' font-weight='bold'>MB Bank - QUACH ANH TUAN</text>
+          <text x='112' y='115' font-size='15' text-anchor='middle' fill='#1e3a8a' font-weight='bold'>3841888888</text>
+          <text x='112' y='145' font-size='12' text-anchor='middle' fill='#334155'>Số tiền: ${formatVND(amountInt)}</text>
+        </svg>`
+      );
+    };
+
+    document.getElementById("qrTransferNote").innerHTML =
+      `Nội dung CK: <strong>Thanh toan ve ${t.ticketId} Nha xe Anh Tuan</strong>`;
+    document.getElementById("paymentModal").classList.add("show");
+  }
+
+  function closePaymentModal() {
+    document.getElementById("paymentModal").classList.remove("show");
+  }
+
+  function toggleQrPreview() {
+    const val = document.getElementById("payMethodSelect").value;
+    document.getElementById("qrBoxContainer").style.display =
+      val.includes("QR") ? "block" : "none";
+  }
+
+  function copyStk() {
+    navigator.clipboard.writeText(ACCOUNT_NO);
+    alert("Đã sao chép số tài khoản MB Bank: " + ACCOUNT_NO);
+  }
+
+  function completePayment(isSuccess) {
+    const t = tickets.find(item => item.ticketId === payingTicketId);
+    if (!t) return;
+    const method = document.getElementById("payMethodSelect").value;
+
+    if (!isSuccess) {
+      alert("Giao dịch thanh toán thất bại! Vé giữ nguyên trạng thái 'Chưa thanh toán' và số ghế chưa bị khóa trên sơ đồ.");
+      closePaymentModal();
+      return;
+    }
+
+    const trip = trips.find(tr => tr.tripId === t.tripId);
+    const seat = trip ? trip.seats.find(s => s.seatId === t.seatId) : null;
+    if (!seat || seat.booked) {
+      alert("Rất tiếc! Ghế " + t.seatId + " đã có khách khác hoàn tất thanh toán trước đó.");
+      closePaymentModal();
+      return;
+    }
+
+    seat.booked = true;
+
+    receiptSeq++;
+    const receiptId = "BL" + receiptSeq;
+    const nowStr = formatDateTime(Date.now());
+
+    t.status = "DA_THANH_TOAN";
+    t.receiptId = receiptId;
+    t.paidAmount = t.finalPrice;
+    t.paymentMethod = method;
+    t.paidAt = nowStr;
+
+    const customer = customers.find(c => c.id === t.customerId);
+    let upgradeNote = "";
+    if (customer) {
+      const oldTier = getVipTier(customer.totalSpent).level;
+      customer.totalSpent += t.finalPrice;
+      const newTierObj = getVipTier(customer.totalSpent);
+      if (newTierObj.level !== oldTier && newTierObj.level !== "THUONG") {
+        upgradeNote = `Khách hàng ${customer.name} đã thăng hạng lên ${newTierObj.label}!`;
+      }
+    }
+
+    emailLogs.unshift({
+      time: nowStr,
+      to: RECEIVER_EMAIL,
+      subject: `[Nhà Xe Anh Tuấn] Biên lai ${receiptId} - Số vé ${t.ticketId} (+${formatVND(t.finalPrice)})`,
+      body: `Khách hàng ${t.customerName} đã thanh toán thành công ${formatVND(t.finalPrice)} cho vé ${t.ticketId} (Chuyến ${t.tripId}, Ghế ${t.seatId}) qua ${method} (MB Bank ${ACCOUNT_NO}).`
+    });
+
+    renderEmailLogs();
+    renderCustomerDropdown();
+    renderCustomerManageTable();
+    renderTrips();
+    renderTickets();
+    renderDailyReport();
+    updateOwnerQuickStats();
+    closePaymentModal();
+
+    openReceiptModal(t.ticketId, upgradeNote);
+  }
+
+  function openReceiptModal(ticketId, upgradeNote = "") {
+    const t = tickets.find(item => item.ticketId === ticketId);
+    if (!t) return;
+
+    document.getElementById("receiptContentBox").innerHTML = `
+      <div class="receipt-header">
+        <div style="font-weight:700;font-size:1.05rem;color:var(--primary-dark);">NHÀ XE ANH TUẤN</div>
+        <div style="font-size:0.8rem;color:var(--muted);">Tuyến Hà Nội ⇄ Hải Phòng • Hotline/Email: ${RECEIVER_EMAIL}</div>
+        <div class="ticket-no-tag">SỐ VÉ: ${t.ticketId}</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Mã biên lai: <strong>${t.receiptId}</strong></div>
+      </div>
+      <div class="price-row"><span>Khách hàng:</span><strong>${t.customerName} (${t.customerPhone})</strong></div>
+      <div class="price-row"><span>Hạng thành viên:</span><span>${t.vipLabel}</span></div>
+      <div class="price-row"><span>Chuyến xe:</span><strong>${t.tripId} (${t.route})</strong></div>
+      <div class="price-row"><span>Khởi hành &amp; Biển số:</span><span>${t.departureTime} • ${t.licensePlate}</span></div>
+      <div class="price-row"><span>Vị trí ghế đã khóa:</span><strong>${t.seatId} (${t.seatType})</strong></div>
+      <div class="price-row"><span>Hình thức thanh toán:</span><span>${t.paymentMethod}</span></div>
+      <div class="price-row"><span>Tài khoản nhận:</span><span>MB Bank 3841888888 - QUACH ANH TUAN</span></div>
+      <div class="price-row"><span>Thời gian thanh toán:</span><span>${t.paidAt}</span></div>
+      <div class="price-row price-total"><span>SỐ TIỀN ĐÃ THANH TOÁN:</span><span style="color:var(--success);">${formatVND(t.paidAmount)}</span></div>
+      ${upgradeNote ? `<div style="margin-top:8px;padding:6px 10px;background:#fef3c7;color:#92400e;border-radius:6px;font-size:0.83rem;font-weight:600;">🎉 ${upgradeNote}</div>` : ""}
+      <div style="margin-top:8px;font-size:0.78rem;color:var(--muted);text-align:center;">
+        * Lưu ý: Hủy chuyến sau 2 giờ kể từ thời điểm đặt vé (${t.bookingDate}) chỉ hoàn lại 50% tiền vé.
+      </div>
+    `;
+    document.getElementById("receiptModal").classList.add("show");
+  }
+
+  function closeReceiptModal() {
+    document.getElementById("receiptModal").classList.remove("show");
+  }
+
+  function openCancelModal(ticketId) {
+    const t = tickets.find(item => item.ticketId === ticketId);
+    if (!t) return;
+    cancellingTicketId = ticketId;
+
+    document.getElementById("cancelTicketInfo").innerHTML = `
+      Số vé: <strong>${t.ticketId}</strong> • Khách hàng: <strong>${t.customerName}</strong><br/>
+      Chuyến: ${t.tripId} (${t.route}) • Ghế: <strong>${t.seatId}</strong><br/>
+      Thời điểm đặt vé: <strong>${t.bookingDate}</strong> • Trạng thái: <strong>${t.status === "DA_THANH_TOAN" ? "Đã thanh toán (" + formatVND(t.paidAmount) + ")" : "Chưa thanh toán"}</strong>
+    `;
+    document.getElementById("cancelTimeMode").value = "ACTUAL";
+    updateCancelRefundPreview();
+    document.getElementById("cancelModal").classList.add("show");
+  }
+
+  function closeCancelModal() {
+    document.getElementById("cancelModal").classList.remove("show");
+  }
+
+  function computeRefundDetails(t, mode) {
+    if (t.status !== "DA_THANH_TOAN" || t.paidAmount <= 0) {
+      return {
+        isOver2Hours: false,
+        refundRate: 0,
+        refundAmount: 0,
+        retainedAmount: 0,
+        reason: "Vé chưa thanh toán nên hủy miễn phí (0 VNĐ)."
+      };
+    }
+
+    let isOver2Hours = false;
+    if (mode === "OVER_2H") {
+      isOver2Hours = true;
+    } else if (mode === "UNDER_2H") {
+      isOver2Hours = false;
+    } else {
+      const elapsedMs = Date.now() - t.bookedAtTimestamp;
+      isOver2Hours = elapsedMs > TWO_HOURS_MS;
+    }
+
+    if (isOver2Hours) {
+      const refundAmount = t.paidAmount * 0.5;
+      return {
+        isOver2Hours: true,
+        refundRate: 50,
+        refundAmount,
+        retainedAmount: t.paidAmount - refundAmount,
+        reason: "Hủy chuyến SAU 2 giờ kể từ khi đặt vé → Chỉ hoàn lại 50% tiền vé."
+      };
+    } else {
+      return {
+        isOver2Hours: false,
+        refundRate: 100,
+        refundAmount: t.paidAmount,
+        retainedAmount: 0,
+        reason: "Hủy chuyến TRONG vòng 2 giờ kể từ khi đặt vé → Hoàn lại 100% tiền vé."
+      };
+    }
+  }
+
+  function updateCancelRefundPreview() {
+    const t = tickets.find(item => item.ticketId === cancellingTicketId);
+    if (!t) return;
+    const mode = document.getElementById("cancelTimeMode").value;
+    const info = computeRefundDetails(t, mode);
+
+    document.getElementById("cancelRefundPreview").innerHTML = `
+      <div style="font-size:0.84rem;color:${info.isOver2Hours ? "var(--danger)" : "var(--success)"};font-weight:600;margin-bottom:6px;">
+        ${info.reason}
+      </div>
+      <div class="price-row"><span>Số tiền khách đã thanh toán:</span><span>${formatVND(t.paidAmount)}</span></div>
+      <div class="price-row"><span>Phí hủy chuyến nhà xe giữ lại:</span><span>${formatVND(info.retainedAmount)}</span></div>
+      <div class="price-row price-total"><span>SỐ TIỀN HOÀN LẠI CHO KHÁCH (${info.refundRate}%):</span><span style="color:var(--primary-dark);">${formatVND(info.refundAmount)}</span></div>
+    `;
+  }
+
+  function confirmCancelTicket() {
+    const t = tickets.find(item => item.ticketId === cancellingTicketId);
+    if (!t) return;
+    const mode = document.getElementById("cancelTimeMode").value;
+    const info = computeRefundDetails(t, mode);
+
+    const trip = trips.find(tr => tr.tripId === t.tripId);
+    const seat = trip ? trip.seats.find(s => s.seatId === t.seatId) : null;
+    if (seat) {
+      seat.booked = false;
+    }
+
+    const customer = customers.find(c => c.id === t.customerId);
+    if (customer && info.refundAmount > 0) {
+      customer.totalSpent = Math.max(0, customer.totalSpent - info.refundAmount);
+    }
+
+    t.status = "DA_HUY";
+    t.refundAmount = info.refundAmount;
+
+    const nowStr = formatDateTime(Date.now());
+    emailLogs.unshift({
+      time: nowStr,
+      to: RECEIVER_EMAIL,
+      subject: `[Nhà Xe Anh Tuấn] Hủy vé ${t.ticketId} - Hoàn ${info.refundRate}% (${formatVND(info.refundAmount)})`,
+      body: `Vé ${t.ticketId} của khách ${t.customerName} (Chuyến ${t.tripId}, Ghế ${t.seatId}) đã bị hủy. ${info.reason} Số tiền hoàn trả: ${formatVND(info.refundAmount)}.`
+    });
+
+    renderEmailLogs();
+    renderCustomerDropdown();
+    renderCustomerManageTable();
+    renderTrips();
+    renderTickets();
+    renderDailyReport();
+    updateOwnerQuickStats();
+    closeCancelModal();
+
+    alert(`Đã hủy vé ${t.ticketId}! ${info.reason} Số tiền hoàn trả: ${formatVND(info.refundAmount)}.`);
+  }
+
+  function renderEmailLogs() {
+    const box = document.getElementById("emailLogContainer");
+    if (emailLogs.length === 0) return;
+    box.innerHTML = emailLogs.map(e => `
+      <div style="border-left:3px solid var(--success);background:#f8fafc;padding:10px 12px;margin-bottom:8px;border-radius:4px;">
+        <div style="font-size:0.8rem;color:var(--muted);">Tới: <strong>${e.to}</strong> • Lúc: ${e.time}</div>
+        <div style="font-weight:700;color:var(--text);margin:2px 0;">${e.subject}</div>
+        <div>${e.body}</div>
+      </div>
+    `).join("");
+  }
+
+  function addNewTrip() {
+    const tripId = document.getElementById("newTripId").value.trim().toUpperCase();
+    const departure = document.getElementById("newDep").value.trim();
+    const destination = document.getElementById("newDest").value.trim();
+    const departureTime = document.getElementById("newTime").value.trim();
+    const licensePlate = document.getElementById("newPlate").value.trim();
+    const totalSeats = parseInt(document.getElementById("newSeats").value, 10);
+    const basePrice = parseFloat(document.getElementById("newPrice").value);
+
+    if (!tripId || !departure || !destination || !departureTime || !licensePlate) {
+      return alert("Vui lòng nhập đầy đủ thông tin chuyến xe!");
+    }
+    if (trips.some(t => t.tripId === tripId)) {
+      return alert("Mã chuyến xe đã tồn tại!");
+    }
+    if (isNaN(basePrice) || basePrice <= 0) {
+      return alert("Giá vé phải lớn hơn 0!");
+    }
+
+    trips.push({
+      tripId,
+      departure,
+      destination,
+      departureTime,
+      licensePlate,
+      totalSeats: totalSeats || 12,
+      basePrice,
+      seats: createSeats(totalSeats || 12)
+    });
+    updateOwnerQuickStats();
+    renderTrips();
+    alert("Chủ nhà xe đã thêm chuyến " + tripId + " thành công!");
+  }
+
+  function renderDailyReport() {
+    const paidTickets = tickets.filter(t => t.status === "DA_THANH_TOAN");
+    const cancelledPaidTickets = tickets.filter(t => t.status === "DA_HUY" && t.paidAmount > 0);
+    const grossPaid = paidTickets.reduce((sum, t) => sum + t.paidAmount, 0)
+      + cancelledPaidTickets.reduce((sum, t) => sum + t.paidAmount, 0);
+    const totalRefunded = cancelledPaidTickets.reduce((sum, t) => sum + t.refundAmount, 0);
+    const netRevenue = grossPaid - totalRefunded;
+
+    document.getElementById("dailySummaryBox").innerHTML = `
+      <div class="price-row"><span>Người quản lý:</span><strong>${OWNER_INFO.name} (${OWNER_INFO.roleTitle})</strong></div>
+      <div class="price-row"><span>Tổng vé đã thanh toán:</span><strong>${paidTickets.length} vé hiệu lực</strong></div>
+      <div class="price-row"><span>Tổng tiền đã hoàn trả (hủy chuyến):</span><strong style="color:var(--danger);">-${formatVND(totalRefunded)}</strong></div>
+      <div class="price-row price-total"><span>Doanh thu thực nhận MB Bank:</span><span>${formatVND(netRevenue)}</span></div>
+    `;
+  }
+
+  function renderCustomerManageTable() {
+    const tbody = document.getElementById("customerManageTableBody");
+    tbody.innerHTML = customers.map(c => {
+      const tier = getVipTier(c.totalSpent);
+      return `
+        <tr>
+          <td><strong>${c.id}</strong></td>
+          <td>${c.name}</td>
+          <td>${c.phone}</td>
+          <td>${c.email}</td>
+          <td><strong>${formatVND(c.totalSpent)}</strong></td>
+          <td><span class="vip-pill">${tier.label}</span></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function openRegisterModal() {
+    document.getElementById("registerModal").classList.add("show");
+  }
+  function closeRegisterModal() {
+    document.getElementById("registerModal").classList.remove("show");
+  }
+  function registerNewCustomer() {
+    const name = document.getElementById("regName").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    if (!name || !phone || !email) return alert("Vui lòng nhập đủ họ tên, SĐT và email!");
+    const newId = "KH" + String(customers.length + 1).padStart(2, "0");
+    customers.push({ id: newId, name, phone, email, totalSpent: 0 });
+    selectedCustomerId = newId;
+    renderCustomerDropdown();
+    renderCustomerManageTable();
+    closeRegisterModal();
+    alert("Đã thêm khách hàng mới: " + name + " (" + newId + ")");
+  }
+
+  // Khởi chạy ban đầu
+  updateOwnerQuickStats();
+  renderCustomerDropdown();
+  renderTrips();
+  renderTickets();
+  renderDailyReport();
+  renderCustomerManageTable();
+</script>
+</body>
+</html>
